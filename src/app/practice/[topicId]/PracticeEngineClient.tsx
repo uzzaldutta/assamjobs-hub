@@ -152,17 +152,26 @@ export default function PracticeEngineClient({ topic }: { topic: any }) {
   };
 
   const resetSession = async () => {
+    setError("");
     setLoading(true);
     setViewMode("PRACTICE");
+    setCurrentQ(null);
     try {
+      localStorage.removeItem(`practice_session_${topic.id}`);
       const { sessionId, questionIds } = await getPracticeSession(topic.id, testType);
+      if (!questionIds || questionIds.length === 0) {
+        setError("No questions available for this module yet. Please check back shortly.");
+        setLoading(false);
+        return;
+      }
       const newSession: PracticeSession = {
         sessionId, topicId: topic.id, questionIds, currentIndex: 0, answers: {}, status: "IN_PROGRESS"
       };
       setSession(newSession);
       localStorage.setItem(`practice_session_${topic.id}`, JSON.stringify(newSession));
     } catch (err: any) {
-      setError("Failed to restart");
+      setError(err?.message || "Failed to restart");
+      setLoading(false);
     }
   };
 
