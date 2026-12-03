@@ -17,15 +17,15 @@ export default function AdSidebar() {
           <div className="bg-white text-violet-600 text-center text-sm font-bold px-4 py-2 rounded-lg w-full relative z-10 group-hover:bg-gray-50 transition-colors">Try it now &rarr;</div>
         </Link>
 
-        {/* CTA: WHATSAPP */}
-        <a href="#" className="block bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/50 rounded-2xl p-6 relative overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
+        {/* CTA: LIVE UPDATES */}
+        <Link href="/updates" className="block bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/50 rounded-2xl p-6 relative overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
           <h4 className="font-bold text-emerald-800 dark:text-emerald-400 mb-2 flex items-center gap-2">
             <Phone size={20} />
-            Join Community
+            Live Recruitment Alerts
           </h4>
-          <p className="text-emerald-600 dark:text-emerald-500/80 text-sm mb-4 leading-relaxed">Get instant alerts for admit cards, job updates, and results directly on your phone.</p>
-          <div className="bg-emerald-500 group-hover:bg-emerald-600 text-white text-center text-sm font-bold px-4 py-2 rounded-lg w-full transition-colors shadow-sm">Join WhatsApp Group</div>
-        </a>
+          <p className="text-emerald-600 dark:text-emerald-500/80 text-sm mb-4 leading-relaxed">Browse real-time admit cards, exam schedules, job circulars, and results updated daily.</p>
+          <div className="bg-emerald-500 group-hover:bg-emerald-600 text-white text-center text-sm font-bold px-4 py-2 rounded-lg w-full transition-colors shadow-sm">View Live Updates &rarr;</div>
+        </Link>
 
       </div>
     </aside>

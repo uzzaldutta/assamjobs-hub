@@ -1,5 +1,6 @@
 import { approveQueueItemAction } from '@/app/admin/studio/ingestion/actions';
 import { rewriteJobWithGemini } from './gemini-rewriter';
+import { transformScrapedJobToOriginal } from './html-transformer';
 import { parseFlexibleDate, toSafeISOString } from '@/lib/dateUtils';
 
 import { supabaseAdmin as supabase } from "@/lib/supabase";
@@ -456,6 +457,7 @@ export class IngestionPipeline {
 
             if (qItem && finalStatus === 'NEW' && qualityScore >= 20) {
               try {
+                let aiRewritten = false;
                 const canAiRewrite = aiRewritesCount < 3 && (Date.now() - processStartTime < 42000);
                 if (canAiRewrite) {
                   aiRewritesCount++;
@@ -471,15 +473,33 @@ export class IngestionPipeline {
                     normalized.age_limit = aiData.ageLimit || normalized.age_limit;
                     if (aiData.apply_url && !normalized.applyUrl) normalized.applyUrl = aiData.apply_url;
                     if (aiData.official_pdf_url && !normalized.notificationUrl) normalized.notificationUrl = aiData.official_pdf_url;
-                    await supabase.from('ingestion_queue').update({ normalized_payload: normalized }).eq('id', qItem.id);
+                    aiRewritten = true;
                   } catch(aiErr) {
-                    console.error('Gemini rewrite failed for auto-approve: ' + aiErr);
-                    // fallback to original payload if AI fails
+                    console.error('Gemini rewrite failed for auto-approve, using clean deterministic transformer: ' + aiErr);
                   }
-                } else {
-                  console.log(`Skipping AI rewrite for ${normalized.title} (within execution safety budget) - auto-approving directly`);
                 }
 
+                // Guarantee we NEVER publish raw verbatim scraped HTML from external sources
+                if (!aiRewritten) {
+                  const transformed = transformScrapedJobToOriginal({
+                    title: normalized.title,
+                    organization: normalized.organization,
+                    vacancies: normalized.vacancy,
+                    qualification: normalized.qualification,
+                    age_limit: normalized.age_limit,
+                    salary: normalized.salary,
+                    district: normalized.location,
+                    last_date: normalized.lastDate,
+                    job_type: normalized.job_type,
+                    apply_url: normalized.applyUrl,
+                    official_pdf_url: normalized.notificationUrl,
+                    rawHtml: normalized.description || normalized.unique_description || ''
+                  });
+                  normalized.unique_description = transformed.unique_description;
+                  normalized.unique_description_assamese = transformed.unique_description_assamese;
+                }
+
+                await supabase.from('ingestion_queue').update({ normalized_payload: normalized }).eq('id', qItem.id);
                 await approveQueueItemAction(qItem.id, 'NEW');
                 console.log(`Auto-approved high-quality ${normalized.contentType}: ` + normalized.title);
               } catch (e) {

@@ -240,6 +240,47 @@ export default async function Home() {
 
         </section>
 
+        {/* ORIGINAL EDITORIAL GUIDE FOR ADSENSE & ASPIRANTS */}
+        <section className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-3">
+              Your Complete Guide to Assam Government Recruitment &amp; Competitive Exams
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <strong>AssamJobsHub (assamjobshub.com)</strong> is a Guwahati-based career and examination portal built for aspirants across all 35 districts of Assam and Northeast India. Every recruitment circular, admit card notice, result merit list, and admission schedule published on our platform is cross-checked against primary official gazettes and state recruitment boards before going live.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">
+                Major Assam State Exams
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Track end-to-end schedules for <strong>SLRC ADRE 2.0 (Grade III &amp; IV)</strong>, <strong>APSC Combined Competitive Examination (CCE)</strong>, <strong>Assam Police SLPRB</strong> (Constable AB/UB &amp; Sub-Inspector), <strong>Assam TET (LP &amp; UP)</strong>, and <strong>DHS / NHM Assam</strong> medical recruitments.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">
+                Free Preparation &amp; SCERT Books
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Practice with our exam-wise <Link href="/mock-tests" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Mock Tests</Link>, download <Link href="/books" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Free SCERT &amp; NCERT Textbooks</Link>, and revise with <Link href="/previous-papers" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Previous Year Question Papers</Link> and bilingual study guides.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">
+                Candidate Utilities &amp; Anti-Scam Policy
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Verify your age and qualification with our <Link href="/tools/eligibility-checker" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Eligibility Checker</Link>, resize exam photos with our <Link href="/tools/photo-resizer" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Photo Resizer</Link>, and always apply strictly via official government portals listed in each post.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* NEWSLETTER SUBSCRIBE */}
         <SubscribeForm />
 
